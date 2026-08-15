@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini World 0.34.0 — Скачать для ПК и телефона</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{
+    font-family:'HeiTi';
+    src:url('assets/heiti.ttf') format('truetype');
+    font-weight:normal;
+    font-display:swap;
+  }
+  :root{
+    --wood-dark:#4a2f1c;
+    --wood-mid:#7a4f2c;
+    --wood-light:#c98f4e;
+    --cream:#fdf3de;
+    --parchment:#f6e6c3;
+    --green:#7bc142;
+    --green-dark:#4f9020;
+    --orange:#f0932b;
+    --orange-dark:#c96a15;
+    --sky:#8fd3e8;
+    --ink:#3a2718;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 20% 10%, #fffaf0 0%, transparent 40%),
+      linear-gradient(180deg,#fdf3de 0%,#f6e2b8 100%);
+  }
+  h1,h2,h3,.display{font-family:'HeiTi','Baloo 2',cursive;}
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;
+    background:linear-gradient(180deg,#6b4525,#4a2f1c);
+    border-bottom:4px solid #2e1c10;
+    position:sticky;top:0;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{width:44px;height:44px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4));}
+  .brand span{
+    font-family:'HeiTi','Baloo 2';font-weight:800;font-size:1.4rem;color:var(--cream);
+    letter-spacing:.5px;text-shadow:0 2px 0 #2e1c10;
+  }
+  .topbar nav{display:flex;gap:28px;}
+  .topbar nav a{
+    color:#f4e2bd;font-weight:700;font-size:.95rem;
+    padding:6px 4px;border-bottom:3px solid transparent;transition:.2s;
+  }
+  .topbar nav a:hover{border-color:var(--orange);color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:78vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    padding:80px 6vw 60px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:url('assets/archer.png');
+    background-size:cover;background-position:center 60%;
+    filter:saturate(1.1) brightness(.6) blur(1px);
+    z-index:0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(30,18,10,.55) 0%, rgba(30,18,10,.75) 55%, rgba(20,12,6,.95) 100%);
+    z-index:1;
+  }
+  .hero-content{position:relative;z-index:2;max-width:760px;}
+  .hero-gift{width:120px;margin:0 auto 6px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));}
+  .version-badge{
+    display:inline-block;
+    background:linear-gradient(180deg,#f7c15c,var(--orange-dark));
+    border:3px solid #7a4213;
+    color:#4a2205;
+    font-family:'HeiTi','Baloo 2';font-weight:800;font-size:.95rem;
+    padding:6px 20px;border-radius:999px;
+    box-shadow:0 4px 0 #6e3a10;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    color:#fff;font-weight:800;margin:0 0 10px;
+    text-shadow:0 4px 0 #2e1c10, 0 8px 18px rgba(0,0,0,.5);
+    letter-spacing:1px;
+  }
+  .hero p.tag{
+    color:#f4e2bd;font-size:1.15rem;font-weight:600;
+    margin:0 auto 34px;max-width:560px;line-height:1.5;
+  }
+  .cta-row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;}
+  .btn-wood{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 30px;border-radius:16px;
+    font-family:'HeiTi','Baloo 2';font-weight:700;font-size:1.15rem;
+    border:3px solid #345417;
+    box-shadow:0 6px 0 #345417, 0 10px 20px rgba(0,0,0,.35);
+    background-image:url('assets/pill_green.png');
+    background-size:100% 100%;
+    color:#1f3a0c;
+    cursor:pointer;transition:transform .15s;
+  }
+  .btn-wood:active{transform:translateY(4px);box-shadow:0 2px 0 #345417;}
+  .btn-wood.secondary{
+    background-image:url('assets/pill_orange.png');
+    background-size:100% 100%;
+    border-color:#7a3d0f;box-shadow:0 6px 0 #7a3d0f, 0 10px 20px rgba(0,0,0,.35);
+    color:#4a2205;
+  }
+  .btn-wood.secondary:active{box-shadow:0 2px 0 #7a3d0f;}
+  .btn-wood .icon{width:26px;height:26px;flex:none;}
+  .hero-note{margin-top:18px;color:#e9d3a3;font-size:.85rem;font-weight:600;opacity:.85;}
+
+  /* floating block */
+  .floating-block{
+    position:absolute;right:5vw;bottom:-30px;width:170px;z-index:2;
+    animation:float 4.5s ease-in-out infinite;
+    filter:drop-shadow(0 20px 20px rgba(0,0,0,.45));
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-18px) rotate(2deg);}
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:80px 6vw;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 46px;}
+  .eyebrow{
+    display:inline-block;font-family:'HeiTi','Baloo 2';font-weight:700;
+    color:var(--orange-dark);background:#fff3da;border:2px solid var(--orange);
+    border-radius:999px;padding:4px 16px;font-size:.8rem;margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 12px;color:#3a2410;}
+  .star-inline{display:inline-block;width:36px;height:36px;vertical-align:middle;margin-right:8px;margin-top:-6px;}
+  .section-head p{color:#6b4d30;font-size:1.05rem;line-height:1.6;margin:0;}
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:26px;max-width:1080px;margin:0 auto;
+  }
+  .frame{
+    background:url('assets/wood_plank2.png') center/cover;
+    padding:14px;border-radius:18px;
+    box-shadow:0 10px 24px rgba(60,36,12,.25);
+  }
+  .frame .shot{
+    border-radius:10px;overflow:hidden;border:2px solid #2e1c10;
+    aspect-ratio:4/3;
+  }
+  .frame .shot img{width:100%;height:100%;object-fit:cover;}
+  .frame figcaption{
+    color:#f4e2bd;text-align:center;font-weight:700;font-size:.9rem;
+    padding-top:10px;font-family:'HeiTi','Baloo 2';
+  }
+  .frame{margin:0;}
+
+  /* ---------- features ---------- */
+  .features{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:24px;max-width:1080px;margin:0 auto;
+  }
+  .feature-card{
+    background:var(--parchment);
+    border:3px solid #d8b47a;
+    border-radius:16px;padding:26px 22px;
+    box-shadow:0 6px 0 #d8b47a;
+  }
+  .feature-card .emoji{font-size:2rem;margin-bottom:10px;display:block;}
+  .feature-card h3{margin:0 0 8px;font-size:1.1rem;color:#4a2f1c;}
+  .feature-card p{margin:0;font-size:.92rem;color:#6b4d30;line-height:1.5;}
+
+  /* ---------- download ---------- */
+  .download-wrap{max-width:900px;margin:0 auto;}
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'HeiTi','Baloo 2';font-weight:700;font-size:1rem;
+    padding:10px 26px;border-radius:12px 12px 0 0;
+    background:#e7c78c;color:#5a3a1c;border:3px solid #a97a3f;border-bottom:none;
+    cursor:pointer;opacity:.7;
+  }
+  .tab-btn.active{background:var(--parchment);opacity:1;box-shadow:0 -4px 0 rgba(0,0,0,.05) inset;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+  .dl-card{
+    position:relative;
+    background:var(--parchment);border:3px solid #d8b47a;border-radius:16px;
+    padding:26px 22px;text-align:center;box-shadow:0 6px 0 #d8b47a;
+    overflow:hidden;
+  }
+  .dl-card .ribbon{
+    position:absolute;top:14px;left:-38px;width:150px;
+    transform:rotate(-40deg);
+    box-shadow:0 3px 6px rgba(0,0,0,.3);
+  }
+  .dl-card .ribbon-text{
+    position:absolute;top:34px;left:-30px;width:150px;
+    transform:rotate(-40deg);
+    text-align:center;color:#fff;font-family:'HeiTi','Baloo 2';font-size:.72rem;font-weight:700;
+    text-shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+  .dl-card img.plat{width:46px;height:46px;margin:0 auto 12px;}
+  .dl-card h3{margin:0 0 6px;font-size:1.05rem;}
+  .dl-card p.size{color:#8a6a42;font-size:.82rem;margin:0 0 16px;}
+  .dl-btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    width:100%;padding:12px 0;border-radius:12px;
+    font-family:'HeiTi','Baloo 2';font-weight:700;font-size:1rem;
+    background:linear-gradient(180deg,#bdbdbd,#8a8a8a);
+    color:#3a3a3a;border:3px solid #6b6b6b;
+    box-shadow:0 5px 0 #5b5b5b;
+    cursor:not-allowed;
+  }
+  .dl-card.ready .dl-btn{
+    background:linear-gradient(180deg,#95d857,var(--green));
+    color:#1f3a0c;border-color:#345417;box-shadow:0 5px 0 #345417;cursor:pointer;
+  }
+  .lock{font-size:.95em;}
+
+  .note-banner{
+    max-width:900px;margin:26px auto 0;
+    background:#fff3da;border:2px dashed var(--orange);border-radius:14px;
+    padding:16px 20px;color:#7a4d15;font-weight:600;font-size:.92rem;text-align:center;
+  }
+
+  /* ---------- changelog ---------- */
+  .changelog{
+    max-width:760px;margin:0 auto;
+    background:url('assets/wood_plank2.png') center/cover;
+    border-radius:20px;padding:40px 34px;
+    box-shadow:0 14px 30px rgba(40,24,8,.35);
+  }
+  .changelog h2{color:#fff;text-align:center;margin:0 0 26px;text-shadow:0 3px 0 #2e1c10;}
+  .changelog ul{list-style:none;margin:0;padding:0;}
+  .changelog li{
+    color:#f4e2bd;padding:10px 0 10px 30px;position:relative;
+    border-bottom:1px solid rgba(255,255,255,.12);font-size:.98rem;line-height:1.5;
+  }
+  .changelog li:last-child{border-bottom:none;}
+  .changelog li::before{
+    content:"◆";position:absolute;left:0;color:var(--green);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:#2e1c10;color:#c8a877;text-align:center;
+    padding:34px 6vw;font-size:.85rem;
+  }
+  footer .brand{justify-content:center;margin-bottom:10px;}
+  footer .brand span{color:#e9d3a3;font-size:1.1rem;}
+  footer p{margin:4px 0;}
+
+  /* ---------- reactions ---------- */
+  .reactions-row{
+    display:flex;justify-content:center;gap:18px;flex-wrap:wrap;max-width:760px;margin:0 auto;
+  }
+  .reaction{
+    background:var(--parchment);border:3px solid #d8b47a;border-radius:16px;
+    padding:10px;cursor:pointer;box-shadow:0 5px 0 #d8b47a;transition:transform .12s;
+  }
+  .reaction img{width:56px;height:56px;}
+  .reaction:hover{transform:translateY(-4px);}
+  .reaction:active{transform:translateY(2px);box-shadow:0 2px 0 #d8b47a;}
+  .reaction-label{
+    text-align:center;margin-top:16px;font-family:'HeiTi','Baloo 2';
+    color:var(--orange-dark);font-size:1.1rem;min-height:1.6rem;
+  }
+
+  /* ---------- music widget ---------- */
+  .music-widget{position:fixed;right:22px;bottom:22px;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:12px;}
+  .music-btn{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(180deg,#f7c15c,var(--orange-dark));
+    border:3px solid #7a3d0f;box-shadow:0 6px 0 #7a3d0f, 0 10px 18px rgba(0,0,0,.35);
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;padding:8px;
+  }
+  .music-btn img{width:100%;height:100%;object-fit:contain;}
+  .music-btn.spinning img{animation:spin 3.5s linear infinite;}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .music-panel{
+    display:none;background:var(--parchment);border:3px solid #d8b47a;border-radius:16px;
+    padding:12px;box-shadow:0 10px 24px rgba(60,36,12,.35);
+  }
+  .music-panel.open{display:block;}
+  .music-panel iframe{border-radius:10px;display:block;}
+
+  @media (max-width:640px){
+    .topbar nav{display:none;}
+    .floating-block{display:none;}
+    section{padding:60px 6vw;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <img src="assets/icon_new.png" alt="Mini World">
+    <span>MINI WORLD</span>
+  </div>
+  <nav>
+    <a href="#gallery">Скриншоты</a>
+    <a href="#features">Особенности</a>
+    <a href="#download">Скачать</a>
+    <a href="#changelog">Что нового</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="hero-content">
+    <img src="assets/gift.png" alt="" class="hero-gift">
+    <span class="version-badge">Версия 0.34.0</span>
+    <h1>MINI WORLD</h1>
+    <p class="tag">Твой собственный блочный мир: строй, выживай и исследуй вместе с друзьями. Скачай версию 0.34.0 для ПК и телефона.</p>
+    <div class="cta-row">
+      <a href="#download" class="btn-wood">🖥️ Скачать для ПК</a>
+      <a href="#download" class="btn-wood secondary">📱 Скачать для телефона</a>
+    </div>
+    <p class="hero-note">Ссылки для загрузки появятся здесь совсем скоро</p>
+  </div>
+  <img class="floating-block" src="assets/grass_block1.png" alt="">
+</section>
+
+<section id="gallery">
+  <div class="section-head">
+    <span class="eyebrow">Игровой мир</span>
+    <h2>Скриншоты</h2>
+    <p>Загляни в мир Mini World ещё до установки</p>
+  </div>
+  <div class="gallery">
+    <figure class="frame">
+      <div class="shot"><img src="assets/archer.png" alt="Приключение верхом"></div>
+      <figcaption>Открытый мир</figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="shot"><img src="assets/blacksmith.png" alt="Кузнец"></div>
+      <figcaption>Крафт и ремёсла</figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="shot"><img src="assets/grass_block1.png" alt="Блочный ландшафт"></div>
+      <figcaption>Строительство</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-head">
+    <span class="eyebrow">Почему Mini World</span>
+    <h2><img src="assets/star.png" alt="" class="star-inline"> Особенности версии 0.34.0</h2>
+  </div>
+  <div class="features">
+    <div class="feature-card">
+      <span class="emoji">🧱</span>
+      <h3>Свобода строительства</h3>
+      <p>Сотни блоков и материалов для построек любой сложности.</p>
+    </div>
+    <div class="feature-card">
+      <span class="emoji">⚔️</span>
+      <h3>Выживание</h3>
+      <p>Крафти снаряжение, сражайся с мобами и исследуй подземелья.</p>
+    </div>
+    <div class="feature-card">
+      <span class="emoji">🌍</span>
+      <h3>Открытый мир</h3>
+      <p>Огромные процедурные карты с разными биомами.</p>
+    </div>
+    <div class="feature-card">
+      <span class="emoji">👥</span>
+      <h3>Игра с друзьями</h3>
+      <p>Кроссплатформенный мультиплеер: ПК и телефон вместе.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="section-head">
+    <span class="eyebrow">Установка</span>
+    <h2>Скачать Mini World 0.34.0</h2>
+    <p>Выбери свою платформу ниже</p>
+  </div>
+  <div class="download-wrap">
+    <div class="tab-panel active" id="platforms">
+      <div class="dl-card ready">
+        <img class="plat" src="assets/castle.png" alt="">
+        <h3>Windows</h3>
+        <p class="size">Версия 0.34 [V25] · .EXE</p>
+        <a class="dl-btn" href="https://file.song3060.top/home?path=cloudreve%3A%2F%2FkoVhO%40share" target="_blank" rel="noopener">⬇ Скачать</a>
+      </div>
+      <div class="dl-card ready">
+        <img class="plat" src="assets/chest.png" alt="">
+        <h3>Android</h3>
+        <p class="size">Универсальная ссылка</p>
+        <a class="dl-btn" href="https://file.song3060.top/home?path=cloudreve%3A%2F%2FkoVhO%40share" target="_blank" rel="noopener">⬇ Скачать</a>
+      </div>
+    </div>
+
+    <p class="note-banner">macOS и iOS пока не поддерживаются. Одна ссылка подходит и для Windows, и для Android.</p>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="changelog">
+    <h2>Что нового в 0.34.0</h2>
+    <ul>
+      <li>Новые блоки и материалы для строительства</li>
+      <li>Улучшена оптимизация на телефонах</li>
+      <li>Исправлены ошибки мультиплеера</li>
+      <li>Новые существа и предметы крафта</li>
+      <li>Обновлён интерфейс инвентаря</li>
+    </ul>
+  </div>
+</section>
+
+<section id="reactions">
+  <div class="section-head">
+    <span class="eyebrow">Сообщество</span>
+    <h2>Как вам обновление?</h2>
+    <p>Жми на медвежонка, который сейчас похож на тебя</p>
+  </div>
+  <div class="reactions-row">
+    <button class="reaction" data-name="Хитрюга"><img src="assets/bear_wink.png" alt="Подмигивает"></button>
+    <button class="reaction" data-name="В шоке"><img src="assets/bear_surprised.png" alt="Удивлён"></button>
+    <button class="reaction" data-name="В ярости"><img src="assets/bear_angry.png" alt="Злится"></button>
+    <button class="reaction" data-name="Пригорело"><img src="assets/bear_sweat.png" alt="Смущён"></button>
+    <button class="reaction" data-name="Рыдаю"><img src="assets/bear_cry.png" alt="Плачет"></button>
+    <button class="reaction" data-name="Обожаю"><img src="assets/bear_love.png" alt="Влюблён"></button>
+  </div>
+  <p class="reaction-label" id="reactionLabel">&nbsp;</p>
+</section>
+
+<footer>
+  <div class="brand">
+    <img src="assets/icon_new.png" alt="" style="width:30px;height:30px;border-radius:6px;">
+    <span>MINI WORLD</span>
+  </div>
+  <p>Фан-сайт, созданный сообществом. Не является официальным сайтом издателя.</p>
+  <p>&copy; 2026 · Все текстуры принадлежат их правообладателям</p>
+</footer>
+
+<div class="music-widget">
+  <div class="music-panel" id="musicPanel">
+    <iframe id="musicFrame" width="280" height="158" src=""
+      title="Музыка" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+  <button class="music-btn" id="musicToggle" title="Слушать музыку">
+    <img src="assets/play_btn.png" alt="Музыка">
+  </button>
+</div>
+
+<script>
+  const btn = document.getElementById('musicToggle');
+  const panel = document.getElementById('musicPanel');
+  const frame = document.getElementById('musicFrame');
+  const VIDEO_ID = '-6ebbSWAO9c';
+  let loaded = false;
+  btn.addEventListener('click', () => {
+    const opening = !panel.classList.contains('open');
+    panel.classList.toggle('open');
+    btn.classList.toggle('spinning', opening);
+    if (opening && !loaded) {
+      frame.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1`;
+      loaded = true;
+    }
+    if (!opening) {
+      // pause by clearing src, keep loaded flag so reopening restarts cleanly
+      frame.src = `https://www.youtube.com/embed/${VIDEO_ID}`;
+    }
+  });
+
+  const reactionLabel = document.getElementById('reactionLabel');
+  document.querySelectorAll('.reaction').forEach(r=>{
+    r.addEventListener('click', ()=>{
+      reactionLabel.textContent = r.dataset.name;
+    });
+  });
+</script>
+
+</body>
+</html>
